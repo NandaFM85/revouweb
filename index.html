@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RevoU - Company Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #e8e8e8 0%, #f5f5f5 100%);
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .browser-bar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .browser-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .browser-button {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            transition: transform 0.2s ease;
+        }
+
+        .browser-button:nth-child(1) { background: linear-gradient(135deg, #ff6b6b, #ee5a52); }
+        .browser-button:nth-child(2) { background: linear-gradient(135deg, #feca57, #ff9f43); }
+        .browser-button:nth-child(3) { background: linear-gradient(135deg, #48dbfb, #0abde3); }
+
+        .browser-button:hover {
+            transform: scale(1.2);
+        }
+
+        .url-bar {
+            flex: 1;
+            padding: 8px 15px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            background: white;
+            font-size: 13px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .url-bar:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 30px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffa726 100%);
+            color: #333;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff6f00, #ffa726);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-icon:hover {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: white;
+            padding: 10px 15px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 60px 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #fff9c4 0%, #ffd700 100%);
+            color: #333;
+        }
+
+        .welcome-section h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(255,215,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .welcome-section p {
+            font-size: 16px;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .logo-large {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 40px 0;
+            background: linear-gradient(135deg, #ff6f00, #ffa726);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Headquarters Section */
+        .headquarters {
+            padding: 40px 30px;
+            background: #f8f9ff;
+        }
+
+        .headquarters h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #ff8f00;
+            font-weight: bold;
+        }
+
+        .office-locations {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .office {
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .office:hover {
+            transform: translateY(-10px);
+        }
+
+        .office-icon {
+            width: 100px;
+            height: 100px;
+            border: 3px solid #ffa726;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff8f00;
+            font-weight: bold;
+            font-size: 18px;
+            background: linear-gradient(135deg, #fff, #fff9c4);
+            box-shadow: 0 8px 16px rgba(255, 167, 38, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .office:hover .office-icon {
+            background: linear-gradient(135deg, #ffa726, #ff8f00);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .office-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Contact Form Section */
+        .contact-section {
+            padding: 40px 30px;
+            display: flex;
+            gap: 30px;
+            background: white;
+            flex-wrap: wrap;
+        }
+
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-section h2 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #ff8f00;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #f8f9ff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ffa726;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 167, 38, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .gender-options {
+            display: flex;
+            gap: 20px;
+        }
+
+        .gender-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .gender-options label:hover {
+            background-color: #f0f0ff;
+        }
+
+        .gender-options input[type="radio"] {
+            width: auto;
+            margin: 0;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #ffa726, #ff8f00);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 167, 38, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 167, 38, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Message Display */
+        .message-display {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(135deg, #fff9c4, #ffecb3);
+            border: 2px solid #ffa726;
+            border-radius: 15px;
+            padding: 25px;
+            font-size: 14px;
+            box-shadow: 0 8px 16px rgba(255, 167, 38, 0.2);
+        }
+
+        .message-display h3 {
+            margin-bottom: 20px;
+            color: #ff8f00;
+            font-size: 16px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ffa726;
+        }
+
+        .display-info p {
+            margin-bottom: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 167, 38, 0.2);
+        }
+
+        .display-info strong {
+            color: #ff8f00;
+            min-width: 100px;
+            display: inline-block;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 14px;
+            color: white;
+            background: linear-gradient(135deg, #ff8f00, #ffa726);
+        }
+
+        /* Error Messages */
+        .error {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 8px;
+            display: none;
+            background: #ffeaa7;
+            padding: 8px;
+            border-radius: 4px;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .form-group.invalid input,
+        .form-group.invalid select,
+        .form-group.invalid textarea {
+            border-color: #e74c3c;
+            background-color: #ffeaa7;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .success-message {
+            color: #27ae60;
+            font-size: 14px;
+            margin-top: 15px;
+            display: none;
+            background: #d5f4e6;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #27ae60;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #ffa726;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            .contact-section {
+                flex-direction: column;
+            }
+            
+            .nav {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .office-locations {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .main-content {
+                padding: 40px 20px;
+            }
+            
+            .welcome-section h1 {
+                font-size: 24px;
+            }
+            
+            .logo-large {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Navigation -->
+        <div class="nav">
+            <div class="logo">
+                <div class="logo-icon">R</div>
+                <div class="logo-text">RevoU</div>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" onclick="scrollToSection('main-content')">Home</a>
+                <a href="#profile" onclick="scrollToSection('headquarters')">Our Profile</a>
+                <a href="#portfolio" onclick="alert('Portfolio section coming soon!')">Portfolio</a>
+                <a href="#contact" onclick="scrollToSection('contact-section')">Message Us</a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content" id="main-content">
+            <div class="welcome-section">
+                <h1>Hi Harfi, Welcome To Our Website</h1>
+                <p>Ini adalah website company profile untuk penilaian dan evaluasi</p>
+            </div>
+            <div class="logo-large">VALIDATE</div>
+        </div>
+
+        <!-- Headquarters -->
+        <div class="headquarters" id="headquarters">
+            <h2>Our Headquarters</h2>
+            <div class="office-locations">
+                <div class="office" onclick="showOfficeInfo('Jakarta')">
+                    <div class="office-icon">JKT</div>
+                    <div class="office-name">Jakarta</div>
+                </div>
+                <div class="office" onclick="showOfficeInfo('Bandung')">
+                    <div class="office-icon">BDG</div>
+                    <div class="office-name">Bandung</div>
+                </div>
+                <div class="office" onclick="showOfficeInfo('Surabaya')">
+                    <div class="office-icon">SBY</div>
+                    <div class="office-name">Surabaya</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact-section" id="contact-section">
+            <div class="contact-form">
+                <h2>Message Us</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap *</label>
+                        <input type="text" id="name" name="name" required placeholder="Masukkan nama lengkap Anda">
+                        <div class="error" id="nameError">Nama harus diisi dan minimal 2 karakter</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birthdate">Tanggal Lahir</label>
+                        <input type="date" id="birthdate" name="birthdate">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jenis Kelamin</label>
+                        <div class="gender-options">
+                            <label><input type="radio" name="gender" value="male"> Laki-Laki</label>
+                            <label><input type="radio" name="gender" value="female"> Perempuan</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required placeholder="contoh@email.com">
+                        <div class="error" id="emailError">Silakan masukkan alamat email yang valid</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Nomor Telepon *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+62 812 3456 7890">
+                        <div class="error" id="phoneError">Nomor telepon harus minimal 10 digit</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Pesan *</label>
+                        <textarea id="message" name="message" required placeholder="Tulis pesan Anda di sini..."></textarea>
+                        <div class="error" id="messageError">Pesan harus diisi dan minimal 10 karakter</div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Kirim Pesan</button>
+                    
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p>Mengirim pesan...</p>
+                    </div>
+                    
+                    <div class="success-message" id="successMessage">
+                        ✅ Form berhasil dikirim! Terima kasih atas pesan Anda.
+                    </div>
+                </form>
+            </div>
+
+            <div class="message-display">
+                <h3 id="currentTime">Current time - Loading...</h3>
+                <div class="display-info" id="displayInfo">
+                    <p><strong>Nama:</strong> <span id="displayName">Harfi Herman</span></p>
+                    <p><strong>Tanggal Lahir:</strong> <span id="displayBirth">09/04/2001</span></p>
+                    <p><strong>Jenis Kelamin:</strong> <span id="displayGender">Laki-Laki</span></p>
+                    <p><strong>Email:</strong> <span id="displayEmail">harfi@gmail.com</span></p>
+                    <p><strong>Phone:</strong> <span id="displayPhone">+628123456789</span></p>
+                    <p><strong>Pesan:</strong> <span id="displayMessage">Lagi Belajar Buat Website</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            Created By RevoU © 2024 - All Rights Reserved
+        </div>
+    </div>
+
+    <script>
+        // Update time every second
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = `Current time - ${now.toLocaleString('id-ID')}`;
+        }
+        
+        // Initialize time and update every second
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // Smooth scrolling function
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Show office info
+        function showOfficeInfo(city) {
+            const messages = {
+                'Jakarta': 'Kantor Jakarta: Jl. Sudirman No. 123, Jakarta Pusat',
+                'Bandung': 'Kantor Bandung: Jl. Asia Afrika No. 456, Bandung',
+                'Surabaya': 'Kantor Surabaya: Jl. Pemuda No. 789, Surabaya'
+            };
+            alert(messages[city]);
+        }
+
+        // Form submission handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            
+            // Clear previous errors
+            clearErrors();
+            
+            // Get form data
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const birthdate = document.getElementById('birthdate').value;
+            const gender = document.querySelector('input[name="gender"]:checked');
+            
+            let isValid = true;
+            
+            // Simulate processing delay
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+                
+                // Validate Name
+                if (!name || name.length < 2) {
+                    showError('name', 'nameError');
+                    isValid = false;
+                }
+                
+                // Validate Email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!email || !emailRegex.test(email)) {
+                    showError('email', 'emailError');
+                    isValid = false;
+                }
+                
+                // Validate Phone
+                const phoneRegex = /^[\+]?[0-9\s\-\(\)]{10,}$/;
+                if (!phone || !phoneRegex.test(phone)) {
+                    showError('phone', 'phoneError');
+                    isValid = false;
+                }
+                
+                // Validate Message
+                if (!message || message.length < 10) {
+                    showError('message', 'messageError');
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Update display
+                    document.getElementById('displayName').textContent = name;
+                    document.getElementById('displayEmail').textContent = email;
+                    document.getElementById('displayPhone').textContent = phone;
+                    document.getElementById('displayMessage').textContent = message;
+                    
+                    if (birthdate) {
+                        document.getElementById('displayBirth').textContent = new Date(birthdate).toLocaleDateString('id-ID');
+                    }
+                    
+                    if (gender) {
+                        document.getElementById('displayGender').textContent = gender.value === 'male' ? 'Laki-Laki' : 'Perempuan';
+                    }
+                    
+                    // Show success message
+                    document.getElementById('successMessage').style.display = 'block';
+                    
+                    // Reset form after successful submission
+                    setTimeout(() => {
+                        document.getElementById('contactForm').reset();
+                        document.getElementById('successMessage').style.display = 'none';
+                    }, 4000);
+                }
+            }, 1500);
+        });
+        
+        function showError(inputId, errorId) {
+            document.getElementById(inputId).parentElement.classList.add('invalid');
+            document.getElementById(errorId).style.display = 'block';
+        }
+        
+        function clearErrors() {
+            const errorElements = document.querySelectorAll('.error');
+            const invalidGroups = document.querySelectorAll('.form-group.invalid');
+            
+            errorElements.forEach(error => error.style.display = 'none');
+            invalidGroups.forEach(group => group.classList.remove('invalid'));
+            document.getElementById('successMessage').style.display = 'none';
+        }
+        
+        // Real-time validation
+        document.getElementById('name').addEventListener('input', function() {
+            if (this.value.trim().length >= 2) {
+                this.parentElement.classList.remove('invalid');
+                document.getElementById('nameError').style.display = 'none';
+            }
+        });
+        
+        document.getElementById('email').addEventListener('input', function() {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailRegex.test(this.value.trim())) {
+                this.parentElement.classList.remove('invalid');
+                document.getElementById('emailError').style.display = 'none';
+            }
+        });
+        
+        document.getElementById('phone').addEventListener('input', function() {
+            const phoneRegex = /^[\+]?[0-9\s\-\(\)]{10,}$/;
+            if (phoneRegex.test(this.value.trim())) {
+                this.parentElement.classList.remove('invalid');
+                document.getElementById('phoneError').style.display = 'none';
+            }
+        });
+        
+        document.getElementById('message').addEventListener('input', function() {
+            if (this.value.trim().length >= 10) {
+                this.parentElement.classList.remove('invalid');
+                document.getElementById('messageError').style.display = 'none';
+            }
+        });
+
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add entrance animations
+            const elements = document.querySelectorAll('.form-group, .office, .nav-menu a');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    el.style.transition = 'all 0.6s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
